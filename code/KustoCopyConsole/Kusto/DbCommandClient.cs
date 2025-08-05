@@ -36,9 +36,12 @@ namespace KustoCopyConsole.Kusto
 .show capacity
 | where Resource == 'DataExport'
 | project Total";
+                    var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteControlCommandAsync(
                         DatabaseName,
-                        commandText);
+                        commandText,
+                        properties);
                     var result = reader
                         .ToEnumerable(r => (long)r[0])
                         .First();
@@ -61,9 +64,12 @@ namespace KustoCopyConsole.Kusto
                         var operationIdsText = string.Join(", ", operationIds);
                         var commandText = @$".show operations({operationIdsText})
 | project OperationId, Duration, State, Status, ShouldRetry";
+                        var properties = new ClientRequestProperties();
+                        properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                         var reader = await _provider.ExecuteControlCommandAsync(
                             DatabaseName,
-                            commandText);
+                            commandText,
+                            properties);
                         var result = reader
                             .ToEnumerable(r => new ExportOperationStatus(
                                 ((Guid)r["OperationId"]).ToString(),
@@ -121,9 +127,12 @@ let ['{tableName}'] = ['{tableName}']
 ['{tableName}']
 {kqlQuery}
 ";
+                    var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteControlCommandAsync(
                         DatabaseName,
-                        commandText);
+                        commandText,
+                        properties);
                     var operationId = reader
                         .ToEnumerable(r => (Guid)r[0])
                         .First();
@@ -145,6 +154,7 @@ let ['{tableName}'] = ['{tableName}']
 .show operation {operationId} details
 ";
                     var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteControlCommandAsync(
                         DatabaseName,
                         commandText,
@@ -174,6 +184,7 @@ let ['{tableName}'] = ['{tableName}']
 .drop table ['{tableName}'] ifexists
 ";
                     var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
 
                     await _provider.ExecuteControlCommandAsync(
                         DatabaseName,
@@ -220,6 +231,7 @@ let ['{tableName}'] = ['{tableName}']
     .alter table ['{tempTableName}'] policy restricted_view_access true
 ";
                     var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteControlCommandAsync(
                         DatabaseName,
                         commandText,
@@ -262,6 +274,7 @@ let ['{tableName}'] = ['{tableName}']
 | project ExtentId, RowCount, Tags
 ";
                    var properties = new ClientRequestProperties();
+                   properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                    var reader = await _provider.ExecuteControlCommandAsync(
                        DatabaseName,
                        commandText,
@@ -295,6 +308,7 @@ let ['{tableName}'] = ['{tableName}']
     ({extentIdTextList})
 ";
                    var properties = new ClientRequestProperties();
+                   properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                    var reader = await _provider.ExecuteControlCommandAsync(
                        DatabaseName,
                        commandText,
@@ -337,6 +351,7 @@ let ['{tableName}'] = ['{tableName}']
     ({tagListText})
 ";
                    var properties = new ClientRequestProperties();
+                   properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                    var reader = await _provider.ExecuteControlCommandAsync(
                        DatabaseName,
                        commandText,

@@ -94,21 +94,22 @@ namespace KustoCopyConsole.Kusto
             _destinationClusterIngestCommandQueueMap = destinationClusterIngestCommandQueueMap;
         }
 
-        private static async Task<int> GetQueryCapacityAsync(
+        private static Task<int> GetQueryCapacityAsync(
             ICslAdminProvider provider,
             CancellationToken ct)
         {
-            var commandText = @"
-.show capacity
-| where Resource == 'Queries'
-| project Total";
-            var reader = await provider.ExecuteControlCommandAsync(string.Empty, commandText);
-            var capacity = reader.ToDataSet().Tables[0].Rows
-                .Cast<DataRow>()
-                .Select(r => (long)r[0])
-                .First();
+//             var commandText = @"
+// .show capacity
+// | where Resource == 'Queries'
+// | project Total";
+//             var reader = await provider.ExecuteControlCommandAsync(string.Empty, commandText);
+//             var capacity = reader.ToDataSet().Tables[0].Rows
+//                 .Cast<DataRow>()
+//                 .Select(r => (long)r[0])
+//                 .First();
+            int capacity = 20;
 
-            return (int)capacity;
+            return Task.FromResult(capacity);
         }
         #endregion
 

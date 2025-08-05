@@ -37,10 +37,12 @@ namespace KustoCopyConsole.Kusto
                 async () =>
                 {
                     var query = "print cursor_current()";
+                    var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteQueryAsync(
                         _databaseName,
                         query,
-                        EMPTY_PROPERTIES,
+                        properties,
                         ct);
                     var cursor = reader
                         .ToEnumerable(r => (string)r[0])
@@ -70,6 +72,7 @@ BaseData
 | count
 ";
                     var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
 
                     var reader = await _provider.ExecuteQueryAsync(
                         _databaseName,
@@ -110,10 +113,12 @@ BaseData
     MinIngestionTime=tostring(min(ingestion_time())),
     MaxIngestionTime=tostring(max(ingestion_time()))
 ";
+                    var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteQueryAsync(
                         _databaseName,
                         query,
-                        EMPTY_PROPERTIES,
+                        properties,
                         ct);
                     var result = reader
                         .ToEnumerable(r => new IngestionTimeInterval(
@@ -235,10 +240,12 @@ print todatetime('{upperIngestionTime}') <=
         toscalar(ExtentsWithIngestionTimeIntervals | summarize max(IngestionTimeEnd)),
         UpperIngestionTimeFilter);
 ";
+                    var properties = new ClientRequestProperties();
+                    properties.SetOption(ClientRequestProperties.OptionServerTimeout, TimeSpan.FromMinutes(10));
                     var reader = await _provider.ExecuteQueryAsync(
                         _databaseName,
                         query,
-                        EMPTY_PROPERTIES,
+                        properties,
                         ct);
                     var groups = reader
                         .ToEnumerable(r => new RecordGroup(
