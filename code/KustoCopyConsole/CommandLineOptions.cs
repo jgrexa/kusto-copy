@@ -43,5 +43,11 @@ namespace KustoCopyConsole
             Required = false,
             HelpText = "Continuous run:  if set, runs continuously, otherwise, stop after one iteration")]
         public bool IsContinuousRun { get; set; } = false;
+
+        [Option(
+            "time-horizon",
+            Required = false,
+            HelpText = "Time horizon for querying data (e.g., '3d' for 3 days, '1h' for 1 hour). Default is '3d'.")]
+        public string TimeHorizon { get; set; } = "3d";
     }
 }

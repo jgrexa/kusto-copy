@@ -94,7 +94,8 @@ namespace KustoCopyConsole.JobParameter
                             TableName = destinationTable
                         },
                         KqlQuery = options.Query.Trim(),
-                        TableOption = new TableOption()
+                        TableOption = new TableOption(),
+                        TimeHorizon = options.TimeHorizon
                     })
                 .ToImmutableDictionary(a => a.ActivityName, a => a),
                 Authentication = options.Authentication,

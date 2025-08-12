@@ -202,6 +202,7 @@ namespace KustoCopyConsole.Runner
                 lowerIngestionTime,
                 upperIngestionTime,
                 RECORDS_PER_BLOCK,
+                activityParam.TimeHorizon,
                 ct);
 
             //  Check for racing condition where extents got merged and extent ids didn't exist

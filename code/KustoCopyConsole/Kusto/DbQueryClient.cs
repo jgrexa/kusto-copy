@@ -142,6 +142,7 @@ BaseData
             string lowerIngestionTime,
             string upperIngestionTime,
             long maxRowCount,
+            string timeHorizon,
             CancellationToken ct)
         {
             return await _queue.RequestRunAsync(
@@ -164,7 +165,7 @@ BaseData
 let MaxExtentCount = {MAX_EXTENT_COUNT};
 let MaxIntervalCount = {MAX_INTERVAL_COUNT};
 let MaxRowCount = {maxRowCount};
-let TimeHorizon = 1d;
+let TimeHorizon = {timeHorizon};
 let UpperIngestionTimeFilter = todatetime('{lowerIngestionTime}')+TimeHorizon;
 let BaseData = ['{tableName}']
     {cursorStartFilter}

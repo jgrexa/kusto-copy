@@ -15,6 +15,8 @@ namespace KustoCopyConsole.JobParameter
 
         public TableOption TableOption { get; set; } = new();
 
+        public string TimeHorizon { get; set; } = "3d";
+
         public void Validate()
         {
             if (string.IsNullOrWhiteSpace(ActivityName))
